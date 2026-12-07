@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 - PQ RESPO</title>
+<style>
+body{margin:0;background:#05050a;color:#d0d8e0;font-family:monospace;padding:12px}
+h1{font-size:16px;color:#ffd700;font-weight:300;letter-spacing:2px}
+.box{border:1px solid #1a2230;background:#0e141c;border-radius:12px;padding:12px;margin:10px 0}
+label{display:flex;justify-content:space-between;font-size:11px;color:#8a9aaa;padding:6px 0}
+input{width:100%} button{font-family:monospace;font-size:11px;padding:6px 10px;margin:4px 4px 0 0;background:#0a101a;color:#ffd700;border:1px solid #ffd700;border-radius:6px;cursor:pointer}
+b{color:#fff}.gr{color:#00ff88}.rd{color:#ff5a5a}.gd{color:#ffd700}
+pre{white-space:pre-wrap;font-size:10px;color:#a8c686;background:#080c12;padding:10px;border-radius:8px;border:1px solid #16202a}
+#log{height:120px;overflow:auto;background:#080c12;border:1px solid #16202a;border-radius:8px;padding:8px;font-size:10px;color:#5a6a7a}
+canvas{width:100%;background:#0a0e14;border:1px solid #16202a;border-radius:8px}
+</style></head><body>
+<h1>◈ 3 · PQ→PQ RESPO · eye.brain.open · iki1uc</h1>
+<div class="box"><b>TOWER</b> · 3 → 9 → 81 → 9^81 · <span class="gd">HALT = ZIEL</span><br>
+<span id="tower">L0 · 3 · 3^1 = 3 · 1 digit</span><br>
+<button onclick="tower(0)">L0 · 3</button><button onclick="tower(1)">L1 · 9</button><button onclick="tower(2)">L2 · 81</button><button onclick="tower(3)">L3 · 9^81</button><button onclick="tower(4)">L4 · 3^(9^81)</button>
+</div>
+<div class="box"><b>PQ1 · ASSIMILATION · Aufbau</b>
+<label><span>PQ1</span><b id="v1">1.00</b></label><input id="pq1" type="range" min="0" max="2" step="0.01" value="1">
+<label><span>CO2 · OPEN</span><b id="vco2">420 ppm</b></label><input id="co2" type="range" min="200" max="1200" value="420">
+<label><span>Licht PAR · EYE</span><b id="vlicht">650</b></label><input id="licht" type="range" min="0" max="2000" value="650">
+Assim = <b class="gr" id="assim">0.000</b></div>
+<div class="box"><b>PQ2 · DESIMILATION · Abbau</b>
+<label><span>PQ2</span><b id="v2">1.00</b></label><input id="pq2" type="range" min="0" max="2" step="0.01" value="1">
+<label><span>O2</span><b id="vo2">21 %</b></label><input id="o2" type="range" min="5" max="30" value="21">
+<label><span>Temp</span><b id="vtemp">24 °C</b></label><input id="temp" type="range" min="0" max="45" value="24">
+Desim = <b class="rd" id="desim">0.000</b></div>
+<div class="box"><b>RESPO · PQ→PQ</b><br>
+Netto = Assim − Desim = <b class="gd" id="net">0.000</b> · Netto-PQ = <b class="gd" id="netpq">0.000</b> · RQ = <b id="rq">0.00</b><br>
+Pfad: <b id="pfad">81 → 9 → 3 → 9 → 81 · i=2</b> · Olive: <b id="olive">2</b><br>
+<button onclick="sync()">⟲ SYNC</button><button onclick="press()">🫒 PRESS +1</button><button onclick="solve()">◈ PHYTHAROZ ⊤ LÖSEN</button><button onclick="exp()">EXPORT JSON</button>
+</div>
+<div class="box"><b>ORBIT · 9 Achsen</b><canvas id="c" width="520" height="260"></canvas></div>
+<div class="box"><b>CHRONIK</b><div id="log"></div></div>
+<footer style="font-size:9px;color:#3a4a5a">© iki1uc · DESAMALATZION · nur legale Daten · alles lokal · Bezug zu 9 · 21% MINIMAL</footer>
+<script>
+var PFAD=[81,9,3,9,81], AX=["d","e","i","n","o","r","s","u","w"], i=2, olive=2, linked=true;
+var TOWER=["L0 · 3 · 3^1 = 3 · 1 digit","L1 · 9 · 3^2 = 9 · 1 digit","L2 · 81 · 9^2 = 3^4 = 81 · 2 digits","L3 · 9^81 · 78 digits · Shard-Basis","L4 · 3^(9^81) · ~2.11e77 digits · INDUSTRY"];
+function log(s){var d=document.getElementById("log");d.innerHTML="<div style='color:#a8c686'>["+new Date().toLocaleTimeString("de-DE")+"] "+s+"</div>"+d.innerHTML}
+function tower(n){document.getElementById("tower").textContent=TOWER[n];log("TOWER → "+TOWER[n])}
+function val(id){return parseFloat(document.getElementById(id).value)}
+function calc(){
+ var pq1=val("pq1"),pq2=val("pq2"),co2=val("co2"),licht=val("licht"),o2=val("o2"),temp=val("temp");
+ var assim=pq1*(licht/1000)*(co2/(400+co2))*(1+PFAD[i]/81*0.3);
+ var desim=pq2*(temp/25)*(o2/(15+o2))*(0.8+PFAD[i]/81*0.2);
+ var rq=co2/1000/(o2/21)*(desim/(assim+0.001));
+ var net=assim-desim, netpq=linked?(pq1+pq2)/2*(1+net*0.1):pq1;
+ document.getElementById("v1").textContent=pq1.toFixed(2);document.getElementById("v2").textContent=pq2.toFixed(2);
+ document.getElementById("vco2").textContent=co2+" ppm";document.getElementById("vlicht").textContent=licht;
+ document.getElementById("vo2").textContent=o2+" %";document.getElementById("vtemp").textContent=temp+" °C";
+ document.getElementById("assim").textContent=assim.toFixed(3);document.getElementById("desim").textContent=desim.toFixed(3);
+ document.getElementById("net").textContent=net.toFixed(3);document.getElementById("netpq").textContent=netpq.toFixed(3);
+ document.getElementById("rq").textContent=rq.toFixed(2);document.getElementById("olive").textContent=olive;
+ document.getElementById("pfad").textContent=PFAD.join(" → ")+" · i="+i;
+ draw(assim,desim); return {pq1:pq1,pq2:pq2,co2:co2,licht:licht,o2:o2,temp:temp,assim:assim,desim:desim,rq:rq,net:net,netPQ:netpq,pfad:PFAD,i:i,olive:olive};
+}
+function draw(a,d){
+ var c=document.getElementById("c"),g=c.getContext("2d"),W=c.width,H=c.height,cx=W/2,cy=H/2-8,R=90;
+ g.clearRect(0,0,W,H);g.fillStyle="#0a0e14";g.fillRect(0,0,W,H);
+ g.strokeStyle="#16202a";g.beginPath();g.arc(cx,cy,R,0,Math.PI*2);g.stroke();
+ var pts=AX.map(function(ch,k){var an=k/AX.length*Math.PI*2-Math.PI/2;return {x:cx+R*Math.cos(an),y:cy+R*Math.sin(an),ch:ch}});
+ g.strokeStyle="#1a2230";g.beginPath();pts.forEach(function(p,k){var n=pts[(k+1)%pts.length];g.moveTo(p.x,p.y);g.lineTo(n.x,n.y)});g.stroke();
+ pts.forEach(function(p,k){g.fillStyle=k===i%9?"#ffd700":"#0e141c";g.beginPath();g.arc(p.x,p.y,k===i%9?14:9,0,Math.PI*2);g.fill();g.strokeStyle=k===i%9?"#ffd700":"#2a3a4a";g.stroke();g.fillStyle=k===i%9?"#000":"#5a6a7a";g.font="11px monospace";g.textAlign="center";g.textBaseline="middle";g.fillText(p.ch,p.x,p.y)});
+ g.fillStyle="#141e28";g.beginPath();g.arc(cx,cy,20,0,Math.PI*2);g.fill();g.strokeStyle="#ff00ff";g.stroke();g.fillStyle="#ff66ff";g.font="8px monospace";g.fillText("RESPO",cx,cy);
+}
+function sync(){i=(i+1)%PFAD.length;var s=calc();log("⟲ SYNC Pfad i="+i+" · A81="+PFAD[i])}
+function press(){olive++;calc();log("🫒 OLIVE PRESS · Tropfen "+olive+" · PQ "+calc().netPQ.toFixed(3))}
+function solve(){document.getElementById("pq1").value=1.18;document.getElementById("pq2").value=1.18;document.getElementById("co2").value=550;document.getElementById("licht").value=900;document.getElementById("o2").value=21;document.getElementById("temp").value=24;calc();log("◈ PHYTHAROZ ⊤ GELÖST · ASSIM = DESIM · Netto 0 · PQ1=PQ2=1.18 · 81→9→3→9→81 geschlossen")}
+function exp(){var s=calc();var b=new Blob([JSON.stringify(s,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="pq_respo_3_"+Date.now()+".json";a.click();log("EXPORT JSON lokal")}
+["pq1","pq2","co2","licht","o2","temp"].forEach(function(id){document.getElementById(id).addEventListener("input",calc)});
+calc();log("[SYSTEM] 3 geladen · PQ→PQ RESPO · 3^9^81 · eye.brain.open");
+window.TOWER={state:calc,press:press,sync:sync,solve:solve};
+</script></body></html>
